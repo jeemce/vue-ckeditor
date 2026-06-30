@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>vue-ckeditor v5 — browser harness</title>
+</head>
+<body>
+	<div id="app"></div>
+	<pre id="model-value">(empty)</pre>
+	<script type="module">
+		const { createApp, defineComponent, ref } = await import('vue');
+		const { default: CKEditor5 } = await import('/widgets/v5.vue');
+
+		const App = defineComponent({
+			components: { CKEditor5 },
+			setup() {
+				const text = ref('Hello from v5!');
+				const onUpdate = (val) => {
+					text.value = val;
+					document.getElementById('model-value').textContent = val;
+				};
+				return { text, onUpdate };
+			},
+			template: `
+				<div>
+					<p>widget below:</p>
+					<CKEditor5 :model-value="text" @update:model-value="onUpdate" />
+				</div>
+			`,
+		});
+
+		createApp(App).mount('#app');
+	</script>
+</body>
+</html>

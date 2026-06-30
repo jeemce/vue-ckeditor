@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>vue-ckeditor v4 — browser harness</title>
+	<!--
+		Load the locally-installed CKEditor 4 build via a regular <script> tag
+		so window.CKEDITOR is ready before the module script runs. The v4
+		widget checks `window.CKEDITOR` first and skips its own loader when
+		present, so no CDN is needed for browser tests.
+	-->
+	<script src="/node_modules/ckeditor4/ckeditor.js"></script>
+</head>
+<body>
+	<div id="app"></div>
+	<pre id="model-value">(empty)</pre>
+	<script type="module">
+		const { createApp, defineComponent, ref } = await import('vue');
+		const { default: CKEditor4 } = await import('/widgets/v4.vue');
+
+		// Plugins present in the locally-installed `ckeditor4` npm package.
+// The widget's default config targets the full CDN distribution, so we
+// override `plugins` here to keep browser tests offline-friendly. We use
+// `divarea` instead of iframe mode because the npm package does not ship
+// `blank.html`, which the iframe-based editing area needs.
+const localConfig = {
+	plugins:
+		'a11yhelp,about,clipboard,colorbutton,colordialog,dialog,dialogadvtab,divarea,find,font,forms,image,indentblock,justify,language,link,liststyle,magicline,newpage,pagebreak,pastefromword,preview,print,save,selectall,showblocks,smiley,specialchar,table,tableselection,tabletools,templates,widget',
+	toolbar: [
+		['Source', '-', 'NewPage', 'Preview', 'Print', '-', 'Templates'],
+		['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'],
+		['Find', 'Replace', '-', 'SelectAll'],
+		['Bold', 'Italic', 'Underline', 'Strike', '-', 'RemoveFormat'],
+		['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote'],
+		['JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'],
+		['Link', 'Unlink', 'Anchor'],
+		['Image', 'Table', 'HorizontalRule', 'Smiley', 'SpecialChar', 'PageBreak'],
+		['Styles', 'Format', 'Font', 'FontSize'],
+		['TextColor', 'BGColor'],
+		['Maximize', 'ShowBlocks'],
+	],
+};
+
+		const App = defineComponent({
+			components: { CKEditor4 },
+			setup() {
+				const text = ref('Hello from v4!');
+				const onUpdate = (val) => {
+					text.value = val;
+					document.getElementById('model-value').textContent = val;
+				};
+				return { text, onUpdate, localConfig };
+			},
+			template: `
+				<div>
+					<p>widget below:</p>
+					<CKEditor4 :model-value="text" @update:model-value="onUpdate" :config="localConfig" script-url="" />
+				</div>
+			`,
+		});
+
+		createApp(App).mount('#app');
+	</script>
+</body>
+</html>

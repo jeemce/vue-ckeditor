@@ -1,0 +1,415 @@
+npm verbose cli C:\waap\node-v24.14.1-win-x64\node.exe C:\waap\npm\node_modules\npm\bin\npm-cli.js
+npm info using npm@11.17.0
+npm info using node@v24.14.1
+npm silly config load:file:C:\waap\npm\node_modules\npm\npmrc
+npm silly config load:file:C:\works\jsmono\vue-ckeditor\.npmrc
+npm silly config load:file:C:\Users\anovs\.npmrc
+npm silly config load:file:C:\waap\npm\etc\npmrc
+npm verbose title npm run test:unit
+npm verbose argv "run" "test:unit"
+npm verbose logfile logs-max:10 dir:C:\waap\npm\cache\_logs\2026-06-29T17_55_08_075Z-
+npm verbose logfile C:\waap\npm\cache\_logs\2026-06-29T17_55_08_075Z-debug-0.log
+npm silly logfile start cleaning logs, removing 1 files
+npm silly logfile done cleaning log files
+
+> vue-ckeditor@1.0.0 test:unit
+> vitest run tests/unit
+
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/works/jsmono/vue-ckeditor[39m
+
+stderr | tests/unit/v5.test.js > widget v5 — unit > component name is CKEditorWidgetV5
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/unit/v5.test.js > widget v5 — unit > emits ready with the editor instance
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 modelValue="" ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/unit/v5.test.js > widget v5 — unit > passes merged config to ClassicEditor.create
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 config= { toolbar: [ 'bold' ], height: 300 } ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/unit/v5.test.js > widget v5 — unit > licenseKey prop takes precedence over config.licenseKey
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 modelValue="" licenseKey="CUSTOM-KEY" config= { licenseKey: 'FROM-CONFIG' }  ... > 
+  at <VTUROOT>
+
+ [32m✓[39m tests/unit/v4.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+stderr | tests/unit/v5.test.js > widget v5 — unit > enable/disable is called when readOnly prop changes
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 modelValue="" readOnly=false ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | tests/unit/v5.test.js > widget v5 — unit > destroy is called on unmount
+[Vue warn]: Unhandled error during execution of mounted hook 
+  at <CKEditorWidgetV5 modelValue="" ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ [33m❯[39m tests/unit/v5.test.js [2m ([22m[2m9 tests[22m [2m|[22m [31m7 failed[39m[2m)[22m[90m 52[2mms[22m[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22memits ready with the editor instance[39m
+[31m     → expected undefined to be truthy[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22mpasses merged config to ClassicEditor.create[39m
+[31m     → Cannot read properties of null (reading 'config')[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22mresolves string plugin names against the ckeditor5 module[39m
+[31m     → [vitest] No "Bold" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22maccepts already-resolved plugin classes[39m
+[31m     → [vitest] No "Bold" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22mlicenseKey prop takes precedence over config.licenseKey[39m
+[31m     → Cannot read properties of null (reading 'config')[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22menable/disable is called when readOnly prop changes[39m
+[31m     → Cannot convert undefined or null to object[39m
+[31m   [33m❯[31m tests/unit/v5.test.js[2m > [22mwidget v5 — unit[2m > [22mdestroy is called on unmount[39m
+[31m     → Cannot read properties of null (reading 'destroy')[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > emits ready with the editor instance
+AssertionError: expected undefined to be truthy
+
+- Expected: 
+undefined
+
++ Received: 
+false
+
+ ❯ tests/unit/v5.test.js:64:36
+     62|   wrapper = mount(CKEditor5, { props: { modelValue: '' } });
+     63|   await flushPromises();
+     64|   expect(wrapper.emitted('ready')).toBeTruthy();
+       |                                    ^
+     65|  });
+     66| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > passes merged config to ClassicEditor.create
+TypeError: Cannot read properties of null (reading 'config')
+ ❯ tests/unit/v5.test.js:73:15
+     71|   await flushPromises();
+     72|   const inst = wrapper.vm.getInstance();
+     73|   expect(inst.config.toolbar).toEqual(['bold']);
+       |               ^
+     74|   expect(inst.config.height).toBe(300);
+     75|   // Defaults still present for unspecified keys
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > resolves string plugin names against the ckeditor5 module
+Error: [vitest] No "Bold" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ tests/unit/v5.test.js:80:11
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Unhandled Errors [27m[22m⎯⎯⎯⎯⎯⎯[39m
+     78| 
+     79|  it('resolves string plugin names against the ckeditor5 module', async…
+     80|   const { Bold } = await import('ckeditor5');
+       |           ^
+     81|   wrapper = mount(CKEditor5, {
+     82|    props: { config: { plugins: ['Bold'] } },
+[31m[1m
+Vitest caught 7 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > accepts already-resolved plugin classes
+Error: [vitest] No "Bold" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ tests/unit/v5.test.js:90:11
+     88| 
+     89|  it('accepts already-resolved plugin classes', async () => {
+     90|   const { Bold } = await import('ckeditor5');
+       |           ^
+     91|   wrapper = mount(CKEditor5, {
+     92|    props: { config: { plugins: [Bold] } },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > licenseKey prop takes precedence over config.licenseKey
+TypeError: Cannot read properties of null (reading 'config')
+ ❯ tests/unit/v5.test.js:109:15
+    107|   await flushPromises();
+    108|   const inst = wrapper.vm.getInstance();
+    109|   expect(inst.config.licenseKey).toBe('CUSTOM-KEY');
+       |               ^
+    110|  });
+    111| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > enable/disable is called when readOnly prop changes
+TypeError: Cannot convert undefined or null to object
+ ❯ tests/unit/v5.test.js:116:24
+    114|   await flushPromises();
+    115|   const inst = wrapper.vm.getInstance();
+    116|   const enableSpy = vi.spyOn(inst, 'enable');
+       |                        ^
+    117|   const disableSpy = vi.spyOn(inst, 'disable');
+    118|   await wrapper.setProps({ readOnly: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/unit/v5.test.js > widget v5 — unit > destroy is called on unmount
+TypeError: Cannot read properties of null (reading 'destroy')
+ ❯ tests/unit/v5.test.js:129:15
+    127|   const inst = wrapper.vm.getInstance();
+    128|   wrapper.unmount();
+    129|   expect(inst.destroy).toHaveBeenCalled();
+       |               ^
+    130|  });
+    131| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "emits ready with the editor instance". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "emits ready with the editor instance". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "emits ready with the editor instance". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "passes merged config to ClassicEditor.create". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "licenseKey prop takes precedence over config.licenseKey". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "enable/disable is called when readOnly prop changes". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: [vitest] No "Essentials" export is defined on the "ckeditor5" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock("ckeditor5", async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/vitest/dist/vendor/execute.fL3szUAI.js:79:19
+ ❯ Object.get node_modules/vitest/dist/vendor/execute.fL3szUAI.js:153:22
+ ❯ widgets/v5.vue:35:11
+     33|   return list.map((name) => {
+     34|    if (typeof name === 'function') return name;
+     35|    if (mod[name]) return mod[name];
+       |           ^
+     36|    throw new Error(`[vue-ckeditor v5] Plugin "${name}" not exported fr…
+     37|   });
+ ❯ resolvePlugins widgets/v5.vue:33:15
+ ❯ buildConfig widgets/v5.vue:62:21
+ ❯ widgets/v5.vue:78:20
+
+This error originated in "tests/unit/v5.test.js" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "destroy is called on unmount". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m12 passed[39m[22m[90m (19)[39m
+[2m     Errors [22m [1m[31m7 errors[39m[22m
+[2m   Start at [22m 00:55:08
+[2m   Duration [22m 886ms[2m (transform 123ms, setup 29ms, collect 395ms, tests 92ms, environment 452ms, prepare 277ms)[22m
+
+npm verbose cwd C:\works\jsmono\vue-ckeditor
+npm verbose os Windows_NT 10.0.29617
+npm verbose node v24.14.1
+npm verbose npm  v11.17.0
+npm verbose exit 1
+npm verbose code 1
