@@ -4,19 +4,19 @@
 	"description": "Vue 3 SFC wrapper for CKEditor 4 and CKEditor 5 with JSON/JS-based configuration.",
 	"type": "module",
 	"exports": {
+		".": "./index.js",
 		"./widgets/v4.vue": "./widgets/v4.vue",
 		"./widgets/v5.vue": "./widgets/v5.vue",
 		"./plugins/v4.json": "./plugins/v4.json",
 		"./plugins/v5.json": "./plugins/v5.json",
 		"./package.json": "./package.json"
 	},
-	"main": "./widgets/v4.vue",
-	"module": "./widgets/v5.vue",
+	"main": "./index.js",
+	"module": "./index.js",
 	"files": [
 		"widgets",
 		"plugins",
-		"docs",
-		"README.md"
+		"index.js"
 	],
 	"scripts": {
 		"test:unit": "vitest run tests/unit",
@@ -28,7 +28,7 @@
 		"vue": "^3.4.0"
 	},
 	"dependencies": {
-		"ckeditor5": "*"
+		"ckeditor5": "^41.0.0"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.45.0",

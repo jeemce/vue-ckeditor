@@ -16,9 +16,9 @@ describe('widget v4 — unit', () => {
 		expect(wrapper.find('textarea').exists()).toBe(true);
 	});
 
-	it('component name is CKEditorWidgetV4', () => {
+	it('component name is CkeditorV4', () => {
 		wrapper = mount(CKEditor4);
-		expect(wrapper.vm.$options.name).toBe('CKEditorWidgetV4');
+		expect(wrapper.vm.$options.name).toBe('CkeditorV4');
 	});
 
 	it('emits the ready event once CKEDITOR.replace resolves', async () => {

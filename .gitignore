@@ -1,1 +1,18 @@
+# Dependencies
 /node_modules/
+
+# Environment
+/.env
+
+# Test results
+/test-results/
+/playwright-report/
+/coverage/
+
+# Logs
+*.log
+.run.log
+
+# IDE / OS
+.DS_Store
+vscode.json

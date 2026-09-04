@@ -38,7 +38,7 @@
 	}
 
 	export default defineComponent({
-		name: 'CKEditorWidgetV5',
+		name: 'CkeditorV5',
 		props: {
 			modelValue: { type: String, default: '' },
 			config: { type: Object, default: () => ({ ...defaultConfig }) },
@@ -72,11 +72,22 @@
 				};
 			};
 
-			onMounted(async () => {
-				if (!editorEl.value) return;
+		onMounted(async () => {
+			// SSR guard
+			if (typeof window === 'undefined') {
+				console.warn('[vue-ckeditor v5] CKEditor 5 requires a browser environment (SSR not supported).');
+				return;
+			}
+			if (!editorEl.value) return;
+
+			try {
 				const EditorClass = await resolveEditorClass(props.editor);
 				const config = await buildConfig();
 				instance.value = await EditorClass.create(editorEl.value, config);
+			} catch (err) {
+				console.error('[vue-ckeditor v5] Failed to create editor:', err);
+				return;
+			}
 				instance.value.setData(props.modelValue || '');
 				instance.value.model.document.on('change:data', () => {
 					const data = instance.value.getData();

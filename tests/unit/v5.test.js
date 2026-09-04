@@ -62,9 +62,9 @@ describe('widget v5 — unit', () => {
 		expect(wrapper.find('div').exists()).toBe(true);
 	});
 
-	it('component name is CKEditorWidgetV5', () => {
+	it('component name is CkeditorV5', () => {
 		wrapper = mount(CKEditor5);
-		expect(wrapper.vm.$options.name).toBe('CKEditorWidgetV5');
+		expect(wrapper.vm.$options.name).toBe('CkeditorV5');
 	});
 
 	it('emits ready with the editor instance', async () => {

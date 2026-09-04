@@ -8,6 +8,7 @@ export default defineConfig({
 		alias: {
 			'@widgets': fileURLToPath(new URL('./widgets', import.meta.url)),
 			'@plugins': fileURLToPath(new URL('./plugins', import.meta.url)),
+			'ckeditor5': fileURLToPath(new URL('./tests/ckeditor5-mock.js', import.meta.url)),
 		},
 	},
 	test: {

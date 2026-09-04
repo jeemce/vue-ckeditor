@@ -37,7 +37,7 @@
 	})();
 
 	export default defineComponent({
-		name: 'CKEditorWidgetV4',
+		name: 'CkeditorV4',
 		props: {
 			modelValue: { type: String, default: '' },
 			config: { type: Object, default: () => ({ ...defaultConfig }) },
